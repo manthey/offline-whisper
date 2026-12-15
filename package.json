@@ -11,7 +11,7 @@
     "jest": "^30.0.0",
     "jest-environment-jsdom": "^30.0.0",
     "nyc": "^18.0.0",
-    "obsidian": "^1.7.2",
+    "obsidian": "^1.16.0",
     "obsidian-test-mocks": "^8.2.0",
     "playwright": "^1.66.0",
     "prettier": "^3.10.2",
