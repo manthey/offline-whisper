@@ -14,7 +14,7 @@
     "obsidian": "^1.16.0",
     "obsidian-test-mocks": "^8.2.0",
     "playwright": "^1.66.1",
-    "prettier": "^3.10.2",
+    "prettier": "^3.10.3",
     "v8-to-istanbul": "^9.3.0"
   },
   "dependencies": {
