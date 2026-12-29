@@ -8,20 +8,22 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
-    "jest": "^30.0.0",
-    "jest-environment-jsdom": "^30.0.0",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
     "nyc": "^18.0.0",
     "obsidian": "^1.16.0",
-    "obsidian-test-mocks": "^8.2.0",
+    "obsidian-test-mocks": "^9.1.0",
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "v8-to-istanbul": "^9.3.0"
   },
   "dependencies": {
-    "@huggingface/transformers": "^4.2.0"
+    "@huggingface/transformers": "^4.4.0"
   },
   "overrides": {
-    "glob": "^14.0.6",
-    "minimatch": "^11.0.9"
+    "glob": "^15.0.19",
+    "minimatch": "^11.0.30",
+    "jsdom": "^31.3.0",
+    "parse5": "^8.1.1"
   }
 }
