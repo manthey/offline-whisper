@@ -57,8 +57,10 @@ function getPlatformInfo(useGpu) {
     repo = 'https://api.github.com/repos/ggml-org/whisper.cpp/releases/latest';
   } else if (platform === 'darwin') {
     repo = 'https://api.github.com/repos/bizenlabs/whisper-cpp-macos-bin/releases/latest';
+    // The binary provider only ships a Metal (GPU) build for Apple Silicon;
+    // Intel Macs get the Accelerate (CPU) build.
     archivePattern =
-      arch === 'arm64' ? 'whisper-cpp-v1.8.2-macos-arm64-metal.zip' : 'whisper-cpp-v1.8.2-macos-x64-metal.zip';
+      arch === 'arm64' ? 'whisper-cpp-v1.8.2-macos-arm64-metal.zip' : 'whisper-cpp-v1.8.2-macos-x86_64-accelerate.zip';
   } else if (platform === 'linux') {
     archivePattern = 'whisper-bin-blas-linux-x64.tar.gz';
     repo = 'https://api.github.com/repos/dscripka/whisper.cpp_binaries/releases/latest';
@@ -688,4 +690,4 @@ class DesktopTranscriber {
   }
 }
 
-module.exports = { DesktopTranscriber, getPlatformInfo, parseBackends, downloadFile, extractZip };
+module.exports = { DesktopTranscriber, getPlatformInfo, parseBackends, downloadFile, extractZip, getLatestReleaseUrl };

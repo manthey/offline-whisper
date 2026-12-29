@@ -4,8 +4,10 @@ globalThis.require = require;
 
 describe('getPlatformInfo', () => {
   const originalPlatform = process.platform;
+  const originalArch = process.arch;
   afterEach(() => {
     Object.defineProperty(process, 'platform', { value: originalPlatform });
+    Object.defineProperty(process, 'arch', { value: originalArch });
   });
 
   test('uses the BLAS build for CPU on Windows', () => {
@@ -21,6 +23,14 @@ describe('getPlatformInfo', () => {
     const info = getPlatformInfo(true);
     expect(info.archivePattern).toBe('whisper-bin-win-cuda-12.4.0-x64.zip');
     expect(info.repo).toBe(getPlatformInfo(false).repo);
+  });
+
+  test('uses the Metal build on Apple Silicon and the Accelerate build on Intel Macs', () => {
+    Object.defineProperty(process, 'platform', { value: 'darwin' });
+    Object.defineProperty(process, 'arch', { value: 'arm64' });
+    expect(getPlatformInfo(false).archivePattern).toBe('whisper-cpp-v1.8.2-macos-arm64-metal.zip');
+    Object.defineProperty(process, 'arch', { value: 'x64' });
+    expect(getPlatformInfo(false).archivePattern).toBe('whisper-cpp-v1.8.2-macos-x86_64-accelerate.zip');
   });
 
   test('ignores the GPU option on Linux and macOS', () => {
